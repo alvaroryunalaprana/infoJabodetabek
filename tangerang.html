@@ -2,17 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=z" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tangerang</title>
     <link rel="icon" type="image/x-icon" href="assets/logo.png" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css" />
     <script
       src="https://kit.fontawesome.com/f90068558c.js"
       crossorigin="anonymous"
     ></script>
-    main { margin-top: 60px; }
   </head>
   <body>
     <header>
@@ -48,6 +46,43 @@
             </div>
           </div>
         </div>
+      </section>
+      <section class="search-section" aria-label="Search locations">
+        <label for="location-search" class="sr-only">
+          Search locations by name or city
+        </label>
+        <div class="search-box">
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="location-search"
+            class="search-input"
+            placeholder="Search by location name or city..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="search-clear"
+            class="search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            Clear
+          </button>
+        </div>
+        <p id="search-meta" class="search-meta" aria-live="polite"></p>
       </section>
       <div class="items">
         <div class="item">
@@ -96,8 +131,6 @@
           <p>Tangerang</p>
           <button onclick="location.href = 'bxc.html'">Go Here!</button>
         </div>
-      </div>
-      <div class="items">
         <div class="item">
           <img
             src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzQucV4g0g546UqgkvyZmVAIGq5BE8VSLkwcZvGn0WXqbiN0UhlA-FxIvGKPTJWJszmDBiRCAerkQ3kkB4-KkIpBAG04zdmOf6zKbT30xEvAhtZTuyknRlmZZ9Z3SIgKDFUElm6=w408-h306-k-no"
@@ -142,6 +175,12 @@
           <p>Tangerang</p>
           <button onclick="location.href = 'tangcity.html'">Go Here!</button>
         </div>
+      </div>
+      <div id="search-empty" class="search-empty" hidden>
+        <p>No locations found matching "<span id="search-query-text"></span>".</p>
+        <button type="button" id="search-reset" class="search-reset-btn">
+          Reset search
+        </button>
       </div>
     </main>
   </body>
